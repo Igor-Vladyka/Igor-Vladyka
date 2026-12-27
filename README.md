@@ -31,13 +31,15 @@ flowchart LR
   class G gate
 ```
 
+**See the gate run: [agent-approval-flow](https://github.com/Igor-Vladyka/agent-approval-flow).** A refund waits for a person, survives a restart, runs once and refuses a replay. It needs no API key.
+
 ## The rules
 
 | Block | The rule |
 | --- | --- |
 | Tool registry | One definition per tool. Chat and MCP both read from it, so they never drift. |
 | MCP server | OAuth2 per user. Never a shared key. |
-| Approval gate | Reads run freely. Every write waits for a person, and the wait survives a resume. |
+| [Approval gate](https://github.com/Igor-Vladyka/agent-approval-flow) | Reads run freely. Every write waits for a person, and the wait survives a resume. |
 | Audit ledger | Every tool call, approval and denial is recorded once and never edited, with who, what and when. Compliance reads the ledger, not chat logs. |
 | Index | An answer points at a file and a passage. A wrong citation fails a test. |
 
